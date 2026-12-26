@@ -372,13 +372,20 @@
 
         <div class="action-row">
           <button id="btn-insert-template" class="btn btn-secondary">Chèn khung trả lời gợi ý</button>
+          <button id="btn-run-python" class="btn btn-secondary hidden" style="background:#0f766e;color:#fff;">▶ Chạy thử &amp; Kiểm tra cú pháp Python</button>
           <button id="btn-grade-single" class="btn btn-primary">Chấm điểm &amp; Đánh giá theo Rubric</button>
           <button id="btn-toggle-sample" class="btn btn-outline">Xem / Ẩn Đáp án mẫu</button>
+        </div>
+
+        <div id="python-custom-input-wrap" class="hidden" style="margin-bottom:10px;">
+          <label for="python-custom-input" style="font-size:0.86rem; font-weight:600;">Input chạy thử (mỗi lần <code>input()</code> là 1 dòng; để trống sẽ tự chạy theo bộ test chuẩn của đề):</label>
+          <textarea id="python-custom-input" rows="2" placeholder="Ví dụ: 4 7 9 11 2 15" style="margin-top:4px; font-family:Consolas, monospace;"></textarea>
         </div>
 
         <textarea id="practice-answer" rows="13"
           placeholder="Nhập bài làm của bạn tại đây (hoặc bấm 'Chèn khung trả lời gợi ý' để có sườn chuẩn)..."></textarea>
 
+        <div id="python-run-output" class="sample-box hidden" style="border-left:4px solid #0f766e; background:#f0fdfa;"></div>
         <div id="practice-feedback" class="feedback-box hidden"></div>
         <div id="practice-sample" class="sample-box hidden"></div>
       </div>

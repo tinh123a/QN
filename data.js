@@ -216,7 +216,11 @@ else:
 
 3. Bộ test:
 - Test 1: 4 7 9 11 2 15 -> Tong: 20 | Max: 11
-- Test 2: 1 4 6 8 9 -> Khong co`
+- Test 2: 1 4 6 8 9 -> Khong co`,
+      testCases: [
+        { stdin: "4 7 9 11 2 15", expectedContains: ["20", "11"], desc: "Dãy có số nguyên tố (7, 11, 2 -> Tổng 20, Max 11)" },
+        { stdin: "1 4 6 8 9", expectedContains: ["Khong co"], desc: "Dãy không có số nguyên tố -> Khong co" }
+      ]
     },
     {
       id: "c1lt_tin9_xau_ky_tu",
@@ -247,7 +251,11 @@ else:
 
 3. Bộ test:
 - Test 1: Input: "   tRan   dUc   tInH  " -> Output: Chuan hoa: Tran Duc Tinh | So tu: 3 | Ten: Tinh
-- Test 2: Input: "   " -> Output: Xau rong!`
+- Test 2: Input: "   " -> Output: Xau rong!`,
+      testCases: [
+        { stdin: "   tRan   dUc   tInH  ", expectedContains: ["Tran Duc Tinh", "3", "Tinh"], desc: "Chuẩn hóa họ tên thừa dấu cách" },
+        { stdin: "   ", expectedContains: ["rong"], desc: "Xâu toàn khoảng trắng" }
+      ]
     },
     {
       id: "c1lt_tin9_sap_xep_va_tim_kiem",
@@ -289,7 +297,11 @@ print("Vi tri X:", binary_search(a, x))
 
 3. Bộ test:
 - Test 1: Day: 9 2 7 4, X: 7 -> Day sau sap xep: [2, 4, 7, 9] | Vi tri X: 2
-- Test 2: Day: 5 1 8, X: 3 -> Day sau sap xep: [1, 5, 8] | Vi tri X: -1`
+- Test 2: Day: 5 1 8, X: 3 -> Day sau sap xep: [1, 5, 8] | Vi tri X: -1`,
+      testCases: [
+        { stdin: "9 2 7 4\n7", expectedContains: ["[2, 4, 7, 9]", "2"], desc: "Sắp xếp tăng dần và tìm thấy X = 7 ở chỉ số 2" },
+        { stdin: "5 1 8\n3", expectedContains: ["[1, 5, 8]", "-1"], desc: "Không tìm thấy X = 3 -> trả về -1" }
+      ]
     }
   ],
 

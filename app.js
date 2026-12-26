@@ -99,6 +99,112 @@
     return (str || "").toLowerCase().replace(/\s+/g, " ").trim();
   }
 
+  // ==================== IN-BROWSER PYTHON RUNNER (PYODIDE) ====================
+  let pyodideInstance = null;
+  let pyodideLoadingPromise = null;
+
+  async function getPyodide() {
+    if (pyodideInstance) return pyodideInstance;
+    if (pyodideLoadingPromise) return pyodideLoadingPromise;
+    pyodideLoadingPromise = (async () => {
+      if (!window.loadPyodide) {
+        await new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("Không tải được trình chạy Python (kiểm tra kết nối mạng)."));
+          document.head.appendChild(s);
+        });
+      }
+      pyodideInstance = await window.loadPyodide();
+      return pyodideInstance;
+    })();
+    return pyodideLoadingPromise;
+  }
+
+  function extractPythonCode(text) {
+    const raw = text || "";
+    const fence = raw.match(/```(?:python|py)?\s*\n([\s\S]*?)```/i);
+    if (fence && fence[1].trim()) return fence[1].trim();
+    // Fallback: if user pasted raw code without fences, strip obvious prose headings
+    const lines = raw.split(/\r?\n/).filter((l) => !/^\s*(\d+\.\s*(Phân tích|Chương trình|Bộ test|Thuật toán)|-\s*(Input|Output|Test \d+|Thuật toán):)/i.test(l));
+    return lines.join("\n").trim();
+  }
+
+  async function runPythonWithTests(answerText, testCases, customStdin) {
+    const code = extractPythonCode(answerText);
+    if (!code || code.startsWith("# Viết code tại đây")) {
+      return { ok: false, syntaxOk: false, error: "Chưa thấy đoạn code Python trong bài làm (hãy viết code trong khối ```python ... ``` hoặc trực tiếp vào ô trả lời)." };
+    }
+    const py = await getPyodide();
+    // 1. Check syntax via compile()
+    py.globals.set("_user_code", code);
+    try {
+      py.runPython(`compile(_user_code, "<bai_lam.py>", "exec")`);
+    } catch (err) {
+      return { ok: false, syntaxOk: false, code, error: String(err.message || err) };
+    }
+
+    // 2. Run against custom stdin or testCases
+    const casesToRun = customStdin && customStdin.trim()
+      ? [{ stdin: customStdin, expectedContains: [], desc: "Chạy với Input tự nhập" }]
+      : (testCases || [{ stdin: "", expectedContains: [], desc: "Chạy thử mặc định" }]);
+
+    const results = [];
+    for (const tc of casesToRun) {
+      py.globals.set("_tc_stdin", tc.stdin || "");
+      try {
+        const out = py.runPython(`
+import sys, io
+_lines = _tc_stdin.splitlines()
+_idx = 0
+def _mock_input(prompt=""):
+    global _idx
+    if _idx < len(_lines):
+        val = _lines[_idx]
+        _idx += 1
+        return val
+    return ""
+_old_stdout = sys.stdout
+_buf = io.StringIO()
+sys.stdout = _buf
+_ns = {"__name__": "__main__", "input": _mock_input}
+try:
+    exec(_user_code, _ns)
+finally:
+    sys.stdout = _old_stdout
+_buf.getvalue()
+`);
+        const outStr = String(out || "").trim();
+        const passed = !tc.expectedContains.length || tc.expectedContains.every((e) => outStr.toLowerCase().includes(e.toLowerCase()));
+        results.push({ desc: tc.desc, stdin: tc.stdin, output: outStr, passed, error: null });
+      } catch (rtErr) {
+        results.push({ desc: tc.desc, stdin: tc.stdin, output: "", passed: false, error: String(rtErr.message || rtErr) });
+      }
+    }
+    const allPassed = results.every((r) => r.passed && !r.error);
+    return { ok: allPassed, syntaxOk: true, code, results };
+  }
+
+  function renderPythonCheckHTML(pyRes) {
+    if (!pyRes.syntaxOk) {
+      return `<div style="padding:10px 12px; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; margin-top:8px;">
+        <strong class="rubric-miss">❌ LỖI CÚ PHÁP PYTHON (SyntaxError):</strong>
+        <pre style="margin:6px 0 0; white-space:pre-wrap; font-size:0.85rem; color:#991b1b;">${pyRes.error}</pre>
+      </div>`;
+    }
+    const rows = pyRes.results
+      .map(
+        (r) => `<div style="margin-top:6px; padding:8px 10px; background:${r.error || !r.passed ? "#fef2f2" : "#ecfdf5"}; border-radius:6px; font-size:0.86rem;">
+          <div><strong>${r.error || !r.passed ? "❌" : "✅"} ${r.desc}</strong></div>
+          <div class="muted">Input: <code>${(r.stdin || "(trống)").replace(/\n/g, " ↵ ")}</code></div>
+          ${r.error ? `<div class="rubric-miss">Lỗi chạy (Runtime): ${r.error}</div>` : `<div>Output: <code>${r.output || "(không in ra gì)"}</code></div>`}
+        </div>`
+      )
+      .join("");
+    return `<div style="margin-top:8px;"><strong>✅ Cú pháp Python hợp lệ!</strong>${rows}</div>`;
+  }
+
   function evaluateAnswer(question, answerText) {
     const norm = normalizeText(answerText);
     const wordCount = norm ? norm.split(" ").length : 0;
@@ -171,6 +277,11 @@
     return list[Number(qSel.value) || 0];
   }
 
+  const btnRunPy = document.getElementById("btn-run-python");
+  const pyInputWrap = document.getElementById("python-custom-input-wrap");
+  const pyInputBox = document.getElementById("python-custom-input");
+  const pyOutBox = document.getElementById("python-run-output");
+
   function renderCurrentQuestion() {
     const q = getCurrentQuestion();
     if (!q) return;
@@ -178,6 +289,10 @@
     sampleBox.textContent = q.sampleAnswer;
     sampleBox.classList.add("hidden");
     fbBox.classList.add("hidden");
+    pyOutBox.classList.add("hidden");
+    const isCodePart = partSel.value === "cau1_lap_trinh";
+    btnRunPy.classList.toggle("hidden", !isCodePart);
+    pyInputWrap.classList.toggle("hidden", !isCodePart);
   }
 
   partSel.addEventListener("change", populateQuestions);
@@ -191,10 +306,38 @@
     sampleBox.classList.toggle("hidden");
   });
 
-  document.getElementById("btn-grade-single").addEventListener("click", () => {
+  btnRunPy.addEventListener("click", async () => {
+    const q = getCurrentQuestion();
+    pyOutBox.innerHTML = "⏳ Đang tải trình chạy Python (lần đầu ~3–5 giây) và kiểm tra cú pháp...";
+    pyOutBox.classList.remove("hidden");
+    try {
+      const pyRes = await runPythonWithTests(ansBox.value, q.testCases, pyInputBox.value);
+      pyOutBox.innerHTML = renderPythonCheckHTML(pyRes);
+    } catch (e) {
+      pyOutBox.innerHTML = `<span class="rubric-miss">${e.message}</span>`;
+    }
+  });
+
+  document.getElementById("btn-grade-single").addEventListener("click", async () => {
     const q = getCurrentQuestion();
     const res = evaluateAnswer(q, ansBox.value);
-    fbBox.innerHTML = renderFeedbackHTML(res);
+    let extraHtml = "";
+    if (partSel.value === "cau1_lap_trinh") {
+      fbBox.innerHTML = "⏳ Đang chạy kiểm tra cú pháp &amp; test case Python...";
+      fbBox.classList.remove("hidden");
+      try {
+        const pyRes = await runPythonWithTests(ansBox.value, q.testCases, "");
+        extraHtml = renderPythonCheckHTML(pyRes);
+        if (!pyRes.syntaxOk) {
+          res.score = Math.max(0, Math.round((res.score - 5) * 10) / 10);
+        } else if (pyRes.ok) {
+          res.score = Math.min(res.max, Math.round((res.score + 2) * 10) / 10);
+        }
+      } catch (e) {
+        extraHtml = `<div class="muted" style="margin-top:8px;">(Không chạy được trình kiểm tra Python: ${e.message})</div>`;
+      }
+    }
+    fbBox.innerHTML = renderFeedbackHTML(res) + extraHtml;
     fbBox.classList.remove("hidden");
   });
 
