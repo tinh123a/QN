@@ -30,7 +30,7 @@
                 <div><strong>${k.lesson}</strong> <span class="badge-page">${k.pages}</span> <span class="muted">(${k.file})</span></div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
                   <a class="btn btn-primary btn-sm" href="${k.pdf}" target="_blank" rel="noopener">Mở SGK (PDF)</a>
-                  <button class="btn btn-outline btn-sm btn-preview-pdf" data-target="pdf-frame-${item.grade}-${idx}" data-src="${k.pdf}">Xem tại chỗ</button>
+                  <button class="btn btn-outline btn-sm btn-preview-pdf" data-target="pdf-frame-${item.grade}-${idx}" data-src="${k.pdf}" data-pages="${k.pageCount || 4}">Xem tại chỗ</button>
                 </div>
               </div>
               <div style="margin-top:6px;">${k.core}</div>
@@ -52,7 +52,17 @@
       btn.addEventListener("click", () => {
         const wrap = document.getElementById(btn.dataset.target);
         if (wrap.classList.contains("hidden")) {
-          wrap.innerHTML = `<iframe src="${btn.dataset.src}" class="pdf-iframe" title="Xem SGK"></iframe>`;
+          const stem = btn.dataset.src.replace(/^sgk\//, "").replace(/\.pdf$/, "");
+          const count = Number(btn.dataset.pages) || 4;
+          let imgs = '<div class="sgk-gallery">';
+          for (let i = 1; i <= count; i++) {
+            imgs += `<div class="sgk-page-item">
+              <div class="sgk-page-label">Trang ${i} / ${count}</div>
+              <img src="sgk-pages/${stem}_p${i}.jpg" alt="SGK trang ${i}" class="sgk-page-img" loading="lazy" />
+            </div>`;
+          }
+          imgs += "</div>";
+          wrap.innerHTML = imgs;
           wrap.classList.remove("hidden");
           btn.textContent = "Đóng SGK";
         } else {

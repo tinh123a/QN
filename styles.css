@@ -240,6 +240,42 @@ body {
   background: #fff;
 }
 
+.sgk-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #f1f5f9;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.sgk-page-item {
+  background: #fff;
+  border-radius: 6px;
+  padding: 6px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.sgk-page-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.sgk-page-img {
+  width: 100%;
+  max-width: 820px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
 /* Mobile-first responsiveness for phones */
 @media (max-width: 768px) {
   .container, .main-content {

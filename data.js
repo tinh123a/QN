@@ -4,10 +4,10 @@ window.SGK_FILTER = [
     grade: "6",
     title: "Tin học 6 (Kết nối tri thức) — Học 4 bài trọng tâm",
     keep: [
-      { lesson: "Bài 4: Mạng máy tính", pages: "Trang 16–19", pdf: "sgk/tin6_bai04_mang_may_tinh.pdf", file: "tinhoc6_tuan06_Bai04_Mang-may-tinh_Tiet06.docx", core: "Khái niệm mạng máy tính, 3 thành phần (thiết bị đầu cuối, thiết bị kết nối, phần mềm mạng), lợi ích chia sẻ dữ liệu/thiết bị." },
-      { lesson: "Bài 5: Internet", pages: "Trang 20–23", pdf: "sgk/tin6_bai05_internet.pdf", file: "tinhoc6_tuan09..10_Bai05_Internet", core: "Đặc điểm chính của Internet (toàn cầu, không thuộc quyền sở hữu của ai, giao thức chung), dịch vụ cơ bản." },
-      { lesson: "Bài 16: Các cấu trúc điều khiển", pages: "Trang 69–74", pdf: "sgk/tin6_bai16_cau_truc_dieu_khien.pdf", file: "tinhoc6_tuan30..32_Bai16_Cac-cau-truc-dieu-khien", core: "3 cấu trúc điều khiển: Tuần tự, Rẽ nhánh (dạng thiếu & đủ), Lặp; vẽ/đọc sơ đồ khối." },
-      { lesson: "Bài 17: Chương trình máy tính", pages: "Trang 75–78", pdf: "sgk/tin6_bai17_chuong_trinh_may_tinh.pdf", file: "tinhoc6_tuan33_Bai17_Chuong-trinh-may-tinh", core: "Khái niệm chương trình máy tính, mối quan hệ Thuật toán -> Chương trình, chạy chương trình Scratch đơn giản." }
+      { lesson: "Bài 4: Mạng máy tính", pages: "Trang 16–19", pageCount: 4, pdf: "sgk/tin6_bai04_mang_may_tinh.pdf", file: "tinhoc6_tuan06_Bai04_Mang-may-tinh_Tiet06.docx", core: "Khái niệm mạng máy tính, 3 thành phần (thiết bị đầu cuối, thiết bị kết nối, phần mềm mạng), lợi ích chia sẻ dữ liệu/thiết bị." },
+      { lesson: "Bài 5: Internet", pages: "Trang 20–23", pageCount: 4, pdf: "sgk/tin6_bai05_internet.pdf", file: "tinhoc6_tuan09..10_Bai05_Internet", core: "Đặc điểm chính của Internet (toàn cầu, không thuộc quyền sở hữu của ai, giao thức chung), dịch vụ cơ bản." },
+      { lesson: "Bài 16: Các cấu trúc điều khiển", pages: "Trang 69–74", pageCount: 6, pdf: "sgk/tin6_bai16_cau_truc_dieu_khien.pdf", file: "tinhoc6_tuan30..32_Bai16_Cac-cau-truc-dieu-khien", core: "3 cấu trúc điều khiển: Tuần tự, Rẽ nhánh (dạng thiếu & đủ), Lặp; vẽ/đọc sơ đồ khối." },
+      { lesson: "Bài 17: Chương trình máy tính", pages: "Trang 75–78", pageCount: 4, pdf: "sgk/tin6_bai17_chuong_trinh_may_tinh.pdf", file: "tinhoc6_tuan33_Bai17_Chuong-trinh-may-tinh", core: "Khái niệm chương trình máy tính, mối quan hệ Thuật toán -> Chương trình, chạy chương trình Scratch đơn giản." }
     ],
     skip: "Bài 1–3 (Thông tin, dữ liệu), Bài 6–15 (WWW, Tìm kiếm, Email, An toàn thông tin, Sơ đồ tư duy, Soạn thảo văn bản Word)."
   },
@@ -15,11 +15,11 @@ window.SGK_FILTER = [
     grade: "7",
     title: "Tin học 7 (Kết nối tri thức) — Học 5 bài trọng tâm",
     keep: [
-      { lesson: "Bài 1: Thiết bị vào - ra", pages: "Trang 5–9", pdf: "sgk/tin7_bai01_thiet_bi_vao_ra.pdf", file: "tinhoc7_tuan01_Bai01_Thiet-bi-vao-ra_Tiet01.docx", core: "Phân biệt thiết bị vào, thiết bị ra, thiết bị vừa vào vừa ra (màn hình cảm ứng), kết nối an toàn thiết bị." },
-      { lesson: "Bài 2: Phần mềm máy tính", pages: "Trang 10–13", pdf: "sgk/tin7_bai02_phan_mem_may_tinh.pdf", file: "tinhoc7_tuan02_Bai02_Phan-mem-may-tinh_Tiet01.docx", core: "Phân biệt phần mềm hệ thống (Hệ điều hành) vs phần mềm ứng dụng; chức năng HĐH; phần mềm nguồn mở vs thương mại." },
-      { lesson: "Bài 3: Quản lý dữ liệu trong máy tính", pages: "Trang 14–17", pdf: "sgk/tin7_bai03_quan_ly_du_lieu.pdf", file: "tinhoc7_tuan03..04_Bai03_Quan-ly-du-lieu-trong-may-tinh", core: "Tổ chức cây thư mục, đường dẫn, quy tắc đặt tên tệp/thư mục, phần mở rộng tệp, sao lưu & bảo vệ dữ liệu." },
-      { lesson: "Bài 14: Thuật toán tìm kiếm tuần tự", pages: "Trang 70–74", pdf: "sgk/tin7_bai14_tim_kiem_tuan_tu.pdf", file: "tinhoc7_tuan29_Bai14_Thuat-toan-tim-kiem-tuan-tu", core: "Áp dụng cho mọi dãy (chưa sắp xếp), duyệt từ đầu đến cuối, đếm số bước so sánh, bảng chạy tay." },
-      { lesson: "Bài 15: Thuật toán tìm kiếm nhị phân", pages: "Trang 75–78", pdf: "sgk/tin7_bai15_tim_kiem_nhi_phan.pdf", file: "tinhoc7_tuan30_Bai15_Thuat-toan-tim-kiem-nhi-pha", core: "Điều kiện BẮT BUỘC dãy đã sắp xếp, chia đôi liên tiếp (left, right, mid), ưu điểm tốc độ O(log n)." }
+      { lesson: "Bài 1: Thiết bị vào - ra", pages: "Trang 5–9", pageCount: 5, pdf: "sgk/tin7_bai01_thiet_bi_vao_ra.pdf", file: "tinhoc7_tuan01_Bai01_Thiet-bi-vao-ra_Tiet01.docx", core: "Phân biệt thiết bị vào, thiết bị ra, thiết bị vừa vào vừa ra (màn hình cảm ứng), kết nối an toàn thiết bị." },
+      { lesson: "Bài 2: Phần mềm máy tính", pages: "Trang 10–13", pageCount: 4, pdf: "sgk/tin7_bai02_phan_mem_may_tinh.pdf", file: "tinhoc7_tuan02_Bai02_Phan-mem-may-tinh_Tiet01.docx", core: "Phân biệt phần mềm hệ thống (Hệ điều hành) vs phần mềm ứng dụng; chức năng HĐH; phần mềm nguồn mở vs thương mại." },
+      { lesson: "Bài 3: Quản lý dữ liệu trong máy tính", pages: "Trang 14–17", pageCount: 4, pdf: "sgk/tin7_bai03_quan_ly_du_lieu.pdf", file: "tinhoc7_tuan03..04_Bai03_Quan-ly-du-lieu-trong-may-tinh", core: "Tổ chức cây thư mục, đường dẫn, quy tắc đặt tên tệp/thư mục, phần mở rộng tệp, sao lưu & bảo vệ dữ liệu." },
+      { lesson: "Bài 14: Thuật toán tìm kiếm tuần tự", pages: "Trang 70–74", pageCount: 5, pdf: "sgk/tin7_bai14_tim_kiem_tuan_tu.pdf", file: "tinhoc7_tuan29_Bai14_Thuat-toan-tim-kiem-tuan-tu", core: "Áp dụng cho mọi dãy (chưa sắp xếp), duyệt từ đầu đến cuối, đếm số bước so sánh, bảng chạy tay." },
+      { lesson: "Bài 15: Thuật toán tìm kiếm nhị phân", pages: "Trang 75–78", pageCount: 4, pdf: "sgk/tin7_bai15_tim_kiem_nhi_phan.pdf", file: "tinhoc7_tuan30_Bai15_Thuat-toan-tim-kiem-nhi-pha", core: "Điều kiện BẮT BUỘC dãy đã sắp xếp, chia đôi liên tiếp (left, right, mid), ưu điểm tốc độ O(log n)." }
     ],
     skip: "Bài 4–5 (Mạng xã hội, Ứng xử trên mạng), Bài 6–13 (Excel cơ bản & PowerPoint), Bài 16 (Thuật toán sắp xếp — đề cương NĐ 93 chỉ ghi Thuật toán tìm kiếm)."
   },
@@ -27,9 +27,9 @@ window.SGK_FILTER = [
     grade: "8",
     title: "Tin học 8 (Kết nối tri thức) — Học 3 bài trọng tâm",
     keep: [
-      { lesson: "Bài 5: Sử dụng bảng tính giải quyết bài toán thực tế", pages: "Trang 20–24", pdf: "sgk/tin8_bai05_bang_tinh_thuc_te.pdf", file: "tinhoc8_tuan06..07_Bai05_Su-dung-bang-tinh-giai-quyet-bai-toan-thuc-te", core: "Địa chỉ tương đối (A1), tuyệt đối ($A$1), hỗn hợp ($A1/A$1); vận dụng hàm SUM, AVERAGE, MIN, MAX, IF, COUNTIF, SUMIF vào bài toán thực tế." },
-      { lesson: "Bài 6: Sắp xếp và lọc dữ liệu", pages: "Trang 25–29", pdf: "sgk/tin8_bai06_sap_xep_loc_du_lieu.pdf", file: "tinhoc8_tuan08,10_Bai06_Sap-xep-va-loc-du-lieu", core: "Sắp xếp 1 hoặc nhiều tiêu chí (Sort), lọc dữ liệu theo điều kiện (AutoFilter, Top 10, lọc số/văn bản)." },
-      { lesson: "Bài 7: Trình bày dữ liệu bằng biểu đồ", pages: "Trang 30–34", pdf: "sgk/tin8_bai07_bieu_do.pdf", file: "tinhoc8_tuan11..12_Bai07_Trinh-bay-du-lieu-bang-bieu-do", core: "Chọn đúng loại biểu đồ (Cột so sánh, Đường xu hướng thời gian, Tròn tỷ lệ %) và các thành phần biểu đồ." }
+      { lesson: "Bài 5: Sử dụng bảng tính giải quyết bài toán thực tế", pages: "Trang 20–24", pageCount: 5, pdf: "sgk/tin8_bai05_bang_tinh_thuc_te.pdf", file: "tinhoc8_tuan06..07_Bai05_Su-dung-bang-tinh-giai-quyet-bai-toan-thuc-te", core: "Địa chỉ tương đối (A1), tuyệt đối ($A$1), hỗn hợp ($A1/A$1); vận dụng hàm SUM, AVERAGE, MIN, MAX, IF, COUNTIF, SUMIF vào bài toán thực tế." },
+      { lesson: "Bài 6: Sắp xếp và lọc dữ liệu", pages: "Trang 25–29", pageCount: 5, pdf: "sgk/tin8_bai06_sap_xep_loc_du_lieu.pdf", file: "tinhoc8_tuan08,10_Bai06_Sap-xep-va-loc-du-lieu", core: "Sắp xếp 1 hoặc nhiều tiêu chí (Sort), lọc dữ liệu theo điều kiện (AutoFilter, Top 10, lọc số/văn bản)." },
+      { lesson: "Bài 7: Trình bày dữ liệu bằng biểu đồ", pages: "Trang 30–34", pageCount: 5, pdf: "sgk/tin8_bai07_bieu_do.pdf", file: "tinhoc8_tuan11..12_Bai07_Trinh-bay-du-lieu-bang-bieu-do", core: "Chọn đúng loại biểu đồ (Cột so sánh, Đường xu hướng thời gian, Tròn tỷ lệ %) và các thành phần biểu đồ." }
     ],
     skip: "Bài 1–4 (Lược sử, thông tin số, đạo đức số), Bài 8a–11a (Word/PowerPoint nâng cao), Bài 12–16 (Lập trình Scratch/hướng nghiệp — chỉ xem thêm để bổ trợ cho Tin 9)."
   },
@@ -37,9 +37,9 @@ window.SGK_FILTER = [
     grade: "9",
     title: "Tin học 9 (Kết nối tri thức) — Học 3 bài trọng tâm + Python/C++",
     keep: [
-      { lesson: "Bài 14: Giải quyết vấn đề", pages: "Trang 76–78", pdf: "sgk/tin9_bai14_giai_quyet_van_de.pdf", file: "tinhoc9_tuan27..28_Bai14_Giai-quyet-van-de", core: "Quy trình giải quyết vấn đề bằng máy tính: Tìm hiểu vấn đề -> Xây dựng giải pháp/thuật toán -> Cài đặt -> Kiểm thử & đánh giá." },
-      { lesson: "Bài 15: Bài toán tin học", pages: "Trang 79–82", pdf: "sgk/tin9_bai15_bai_toan_tin_hoc.pdf", file: "tinhoc9_tuan29..30_Bai15_Bai-toan-tin-hoc", core: "Xác định Input, Output, cấu trúc dữ liệu và thuật toán cho các bài toán phổ thông." },
-      { lesson: "Bài 16: Thực hành lập chương trình máy tính", pages: "Trang 83–86", pdf: "sgk/tin9_bai16_thuc_hanh_lap_trinh.pdf", file: "tinhoc9_tuan31..32_Bai16_Thuc-hanh-Lap-chuong-trinh", core: "Viết code hoàn chỉnh bằng Python hoặc C/C++ (số học, mảng/danh sách, tìm kiếm, sắp xếp, xâu ký tự) kèm bộ test." }
+      { lesson: "Bài 14: Giải quyết vấn đề", pages: "Trang 76–78", pageCount: 3, pdf: "sgk/tin9_bai14_giai_quyet_van_de.pdf", file: "tinhoc9_tuan27..28_Bai14_Giai-quyet-van-de", core: "Quy trình giải quyết vấn đề bằng máy tính: Tìm hiểu vấn đề -> Xây dựng giải pháp/thuật toán -> Cài đặt -> Kiểm thử & đánh giá." },
+      { lesson: "Bài 15: Bài toán tin học", pages: "Trang 79–82", pageCount: 4, pdf: "sgk/tin9_bai15_bai_toan_tin_hoc.pdf", file: "tinhoc9_tuan29..30_Bai15_Bai-toan-tin-hoc", core: "Xác định Input, Output, cấu trúc dữ liệu và thuật toán cho các bài toán phổ thông." },
+      { lesson: "Bài 16: Thực hành lập chương trình máy tính", pages: "Trang 83–86", pageCount: 4, pdf: "sgk/tin9_bai16_thuc_hanh_lap_trinh.pdf", file: "tinhoc9_tuan31..32_Bai16_Thuc-hanh-Lap-chuong-trinh", core: "Viết code hoàn chỉnh bằng Python hoặc C/C++ (số học, mảng/danh sách, tìm kiếm, sắp xếp, xâu ký tự) kèm bộ test." }
     ],
     skip: "Bài 1–8 (Thế giới số, pháp lí, phần mềm mô phỏng, sơ đồ tư duy), Bài 17 (Nghề nghiệp). Lưu ý xem thêm Bài 10a–12a (COUNTIF, SUMIF, IF) nếu muốn chắc phần bảng tính."
   }
